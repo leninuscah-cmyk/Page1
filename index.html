@@ -1,1 +1,1518 @@
-abc
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academia Newton · Oratoria VII · Ecosistema Educativo Inteligente</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Cpath d='M12 5l8 4-8 4-8-4 8-4z' fill='%23fff'/%3E%3Cpath d='M5 11.5V16c0 1.5 3.1 3 7 3s7-1.5 7-3v-4.5' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#f3f5fa; --surface:#fff; --border:#e4e9f1;
+    --text:#0f172a; --muted:#64748b; --soft:#94a3b8;
+    --primary:#2563eb; --primary-600:#1d4ed8; --indigo:#4f46e5;
+    --navy:#0b1226;
+    --green:#10b981; --green-bg:#ecfdf5; --green-bd:#a7f3d0;
+    --amber:#f59e0b; --amber-bg:#fffbeb; --amber-bd:#fde68a;
+    --red:#ef4444; --red-bg:#fef2f2; --red-bd:#fecaca;
+    --radius:14px; --shadow:0 1px 2px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.06);
+    --shadow-lg:0 12px 32px rgba(15,23,42,.14);
+  }
+  html,body{height:100%}
+  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer}
+  input{font-family:inherit}
+  .app{display:flex;min-height:100vh}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:99px}
+  ::-webkit-scrollbar-track{background:transparent}
+
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:260px;background:linear-gradient(180deg,#0b1226,#0e1836 55%,#111f45);color:#cbd5e1;display:flex;flex-direction:column;z-index:50}
+  .brand{display:flex;align-items:center;gap:12px;padding:22px 20px 18px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .brand-logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#2563eb,#4f46e5);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.35);flex:none}
+  .brand h1{font-size:16px;font-weight:800;color:#fff;letter-spacing:.2px}
+  .brand span{font-size:11px;color:#7c8db5;font-weight:600}
+  .nav{flex:1;overflow-y:auto;padding:14px 12px}
+  .nav-group{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5b6b8f;padding:16px 10px 6px}
+  .nav-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:#a9b6d4;font-weight:600;font-size:13.5px;cursor:pointer;transition:.15s;border:1px solid transparent;user-select:none}
+  .nav-item svg{flex:none;opacity:.85}
+  .nav-item:hover{background:rgba(255,255,255,.05);color:#e6ecff}
+  .nav-item.active{background:linear-gradient(90deg,rgba(37,99,235,.28),rgba(37,99,235,.10));color:#fff;border-color:rgba(96,165,250,.25)}
+  .nav-item.disabled{opacity:.45;cursor:not-allowed}
+  .nav-badge{margin-left:auto;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;border-radius:99px;padding:2px 7px}
+  .nav-tag{margin-left:auto;font-size:9.5px;font-weight:700;color:#7c8db5;border:1px solid rgba(255,255,255,.15);border-radius:99px;padding:2px 7px}
+  .side-foot{border-top:1px solid rgba(255,255,255,.06);padding:14px 16px;display:flex;align-items:center;gap:11px}
+  .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;flex:none}
+  .side-foot .who{flex:1;min-width:0}
+  .side-foot .who b{display:block;font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .side-foot .who span{font-size:11px;color:#7c8db5}
+
+  .main{flex:1;margin-left:260px;display:flex;flex-direction:column;min-width:0}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;padding:13px 26px}
+  .tb-left{min-width:0}
+  .crumb{font-size:12px;color:var(--muted);font-weight:500}
+  .crumb b{color:var(--text)}
+  .topbar h2{font-size:19px;font-weight:800;margin-top:2px;display:flex;align-items:center;gap:10px}
+  .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(16,185,129,.15);animation:pulse 2s infinite;flex:none}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .tb-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+  .search{display:flex;align-items:center;gap:8px;background:#f2f4f9;border:1px solid var(--border);border-radius:10px;padding:8px 12px;width:240px}
+  .search input{border:none;outline:none;background:transparent;font-size:13px;width:100%;color:var(--text)}
+  .icon-btn{position:relative;width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:.15s}
+  .icon-btn:hover{color:var(--primary);border-color:#c7d7f5}
+  .bell-dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--red);border:2px solid #fff}
+  .avatar.top{width:40px;height:40px}
+
+  .content{padding:24px 26px 44px;max-width:1600px;width:100%;margin:0 auto}
+  .view{display:none}
+  .view.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .section-title{font-size:15px;font-weight:800;margin:4px 0 14px;display:flex;align-items:center;gap:8px}
+  .section-sub{font-size:12.5px;color:var(--muted);font-weight:500;margin:-8px 0 16px}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;position:relative;overflow:hidden}
+  .kpi::after{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--kpi-c,#2563eb)}
+  .kpi-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .kpi-label{font-size:12px;color:var(--muted);font-weight:600}
+  .kpi-value{font-size:26px;font-weight:800;letter-spacing:-.5px;margin:2px 0 6px}
+  .delta{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px}
+  .delta.up{color:var(--green);background:var(--green-bg)}
+  .delta.down{color:var(--red);background:var(--red-bg)}
+  .kpi-sub{font-size:11.5px;color:var(--soft);margin-top:8px}
+  .mini-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px;margin-top:10px}
+  .mini-bar i{display:block;height:100%}
+  .mini-legend{display:flex;gap:12px;margin-top:8px;font-size:10.5px;color:var(--muted);font-weight:600}
+  .mini-legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle}
+
+  .grid{display:grid;gap:16px}
+  .g8{grid-column:span 8}.g7{grid-column:span 7}.g6{grid-column:span 6}.g5{grid-column:span 5}.g4{grid-column:span 4}.g12{grid-column:span 12}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}
+  .card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px 0;flex-wrap:wrap}
+  .card-title{font-size:14.5px;font-weight:700}
+  .card-sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .chart-box{position:relative;padding:12px 16px 16px;height:310px}
+  .chart-box.sm{height:250px}
+  .chart-center{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+  .chart-center b{display:block;font-size:26px;font-weight:800;letter-spacing:-.5px}
+  .chart-center span{font-size:11px;color:var(--muted);font-weight:600}
+
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px}
+  .badge.blue{color:var(--primary-600);background:#eff4ff;border:1px solid #d3e0ff}
+  .badge.gold{color:#92600a;background:#fef9ec;border:1px solid #f7e3ae}
+  .badge.soft{color:#475569;background:#f1f5f9;border:1px solid #e2e8f0}
+  .badge.aula{color:#0f172a;background:#eef2ff;border:1px solid #e0e7ff}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .risk{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;white-space:nowrap}
+  .risk::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+  .risk.verde{color:#047857;background:var(--green-bg);border:1px solid var(--green-bd)}
+  .risk.amarillo{color:#b45309;background:var(--amber-bg);border:1px solid var(--amber-bd)}
+  .risk.rojo{color:#b91c1c;background:var(--red-bg);border:1px solid var(--red-bd)}
+
+  .btn{display:inline-flex;align-items:center;gap:7px;border-radius:10px;padding:8px 14px;font-size:12.5px;font-weight:700;border:1px solid transparent;transition:.15s}
+  .btn-primary{background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.28)}
+  .btn-primary:hover{filter:brightness(1.06)}
+  .btn-primary:disabled{opacity:.6;cursor:wait}
+  .btn-ghost{background:#fff;color:var(--muted);border-color:var(--border)}
+  .btn-ghost:hover{color:var(--text);border-color:#cbd5e1}
+  .btn-sm{padding:6px 11px;font-size:11.5px;border-radius:8px}
+
+  .hm-wrap{padding:8px 18px 20px}
+  .hm-grid{display:grid;grid-template-columns:64px repeat(5,1fr);gap:6px}
+  .hm-head{font-size:11px;font-weight:700;color:var(--muted);text-align:center;padding:4px 0}
+  .hm-time{font-size:11px;color:var(--muted);font-weight:600;display:flex;align-items:center;justify-content:flex-end;padding-right:6px}
+  .hm-cell{height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;transition:.15s;cursor:default}
+  .hm-cell:hover{transform:scale(1.06);box-shadow:var(--shadow)}
+  .hm-legend{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-top:14px;flex-wrap:wrap}
+  .hm-swatch{width:16px;height:16px;border-radius:4px;display:inline-block}
+
+  .gauge-wrap{display:flex;flex-direction:column;align-items:center;padding:10px 18px 20px}
+  #gauge{width:100%;max-width:280px}
+  #gauge svg{width:100%;height:auto;display:block}
+  .gauge-meta{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;font-size:10.5px;font-weight:600;letter-spacing:.3px;color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:3px 11px}
+  .gauge-meta b{font-weight:800}
+  .gauge-extra{display:flex;gap:10px;width:100%;margin-top:10px}
+  .gauge-stat{flex:1;text-align:center;border:1px solid var(--border);border-radius:12px;padding:12px 6px 10px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .gauge-stat b{display:block;font-size:16px;font-weight:800;color:#0f172a;letter-spacing:-.2px}
+  .gauge-stat span{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+
+  .alert-item{display:flex;gap:14px;padding:16px 20px;border-bottom:1px solid var(--border);transition:.15s;align-items:center}
+  .alert-item:last-child{border-bottom:none}
+  .alert-item:hover{background:#fafbff}
+  .alert-icon{width:42px;height:42px;flex:none;border-radius:12px;background:var(--red-bg);color:var(--red);display:flex;align-items:center;justify-content:center}
+  .alert-body{flex:1;min-width:0}
+  .row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .alert-name{font-weight:700;font-size:13.5px}
+  .alert-sid{font-size:11.5px;color:var(--soft);font-weight:600}
+  .alert-time{font-size:11px;color:var(--soft);font-weight:600;margin-left:auto}
+  .alert-reasons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+  .reason-chip{font-size:11px;font-weight:600;color:#334155;background:#f1f5f9;border:1px solid #e2e8f0;padding:3px 9px;border-radius:99px}
+  .conf{font-size:11.5px;font-weight:700;color:#475569;margin-top:6px}
+  .conf b{color:var(--primary-600)}
+  .alert-actions{display:flex;flex-direction:column;gap:8px;justify-content:center;flex:none}
+  .validated-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#047857;background:var(--green-bg);border:1px solid var(--green-bd);padding:5px 11px;border-radius:99px}
+  .discarded-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--muted);background:#f1f5f9;border:1px solid #e2e8f0;padding:5px 11px;border-radius:99px}
+  .protocol{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(120deg,#eff6ff,#f5f3ff);border:1px solid #dbe6ff;border-radius:var(--radius);padding:16px 20px;margin-bottom:18px}
+  .protocol .pc{width:38px;height:38px;flex:none;border-radius:10px;background:#fff;color:var(--primary-600);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+  .protocol b{color:var(--primary-600)}
+  .progress{height:8px;border-radius:99px;background:#e2e8f0;overflow:hidden}
+  .progress-bar{height:100%;border-radius:99px;background:linear-gradient(90deg,#2563eb,#4f46e5);transition:width .5s ease}
+  .progress-note{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
+
+  .ml-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+  .ml-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+  .ml-card .ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .ml-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin-bottom:6px}
+  .ml-stat b{font-size:22px;font-weight:800;letter-spacing:-.4px}
+  .ml-stat span{font-size:12px;color:var(--muted)}
+  .ml-stat .sub{display:block;margin-top:3px}
+  .ml-model{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:11.5px;font-weight:700;color:#334155;background:#f1f5f9;border:1px solid var(--border);border-radius:999px;padding:4px 12px}
+  .ml-model::before{content:'';width:7px;height:7px;border-radius:50%;background:#3b82f6}
+  .status-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px}
+  .status-chip.ok{color:#047857;background:var(--green-bg);border:1px solid var(--green-bd)}
+  .status-chip.warn{color:#b45309;background:var(--amber-bg);border:1px solid var(--amber-bd)}
+  .status-chip.bad{color:#b91c1c;background:var(--red-bg);border:1px solid var(--red-bd)}
+  .drift-row{display:flex;align-items:center;gap:10px;margin:10px 0}
+  .drift-row .lbl{width:82px;font-size:11.5px;font-weight:600;color:var(--muted);flex:none}
+  .drift-bar{flex:1;height:10px;border-radius:99px;background:#eef2f7;overflow:hidden;position:relative}
+  .drift-bar i{display:block;height:100%;border-radius:99px}
+  .drift-bar::after{content:'';position:absolute;left:50%;top:-1px;bottom:-1px;width:1.5px;background:#d1d5db;border-radius:1px}
+  .drift-row .val{width:36px;font-size:11.5px;font-weight:700;color:#475569;text-align:right;flex:none}
+  .medallion{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .m-step{flex:1;min-width:120px;border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+  .m-step .t{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .m-step b{display:block;font-size:13px;margin-top:4px}
+  .m-step.gold{background:linear-gradient(135deg,#fff7e6,#fdf0cc);border-color:#f4d78a;box-shadow:0 4px 14px rgba(245,158,11,.18)}
+  .m-arrow{color:var(--soft);font-size:16px;font-weight:700;flex:none}
+
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:880px}
+  thead th{text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);padding:12px 18px;border-bottom:1px solid var(--border);background:#fafbfe}
+  tbody td{padding:13px 18px;border-bottom:1px solid #eef2f7;font-size:13px;vertical-align:middle}
+  tbody tr:hover{background:#f8faff}
+  .id-cell{font-weight:700;color:var(--primary-600);font-size:12px}
+  .name-cell{font-weight:600}
+  .perf-wrap{display:flex;align-items:center;gap:10px}
+  .perf-bar{flex:1;max-width:110px;height:7px;border-radius:99px;background:#eef2f7;overflow:hidden}
+  .perf-bar i{display:block;height:100%;border-radius:99px}
+  .filter-chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip-filter{border:1px solid var(--border);background:#fff;border-radius:99px;padding:6px 13px;font-size:12px;font-weight:600;color:var(--muted);transition:.15s}
+  .chip-filter:hover{border-color:#c7d7f5;color:var(--primary)}
+  .chip-filter.active{background:#eff4ff;border-color:#2563eb;color:var(--primary-600);font-weight:700}
+  .toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .toolbar .spacer{flex:1}
+  .aula-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 16px;margin-bottom:20px}
+  .aula-bar .ab-label{font-size:12px;font-weight:700;color:var(--muted);margin-right:2px}
+  .cohort-row{display:flex;align-items:center;gap:12px;padding:11px 20px;border-bottom:1px solid #eef2f7;transition:.15s}
+  .cohort-row:last-child{border-bottom:none}
+  .cohort-row:hover{background:#f8faff}
+  .cohort-row .cr-mes{font-weight:700;font-size:13px;min-width:74px}
+  .cohort-row .cr-aula{font-size:11.5px;color:var(--soft);font-weight:600;min-width:86px}
+  .cohort-row .cr-bar{flex:1;height:8px;border-radius:99px;background:#eef2f7;overflow:hidden}
+  .cohort-row .cr-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2563eb,#22c55e)}
+  .cohort-row .cr-val{font-size:12px;font-weight:700;color:#475569;width:44px;text-align:right}
+
+  .toast{position:fixed;bottom:24px;right:24px;background:#0f172a;color:#fff;padding:13px 18px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:var(--shadow-lg);transform:translateY(150%);transition:.3s;z-index:100;max-width:340px;display:flex;align-items:center;gap:10px}
+  .toast.show{transform:none}
+  .toast .tk{width:22px;height:22px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:var(--green);color:#fff}
+
+  @media(max-width:1280px){.kpis{grid-template-columns:repeat(2,1fr)}.g8,.g7,.g6,.g5,.g4{grid-column:span 12}.hm-grid{grid-template-columns:54px repeat(5,1fr)}}
+  @media(max-width:1080px){.sidebar{width:76px}.main{margin-left:76px}.brand{padding:20px 0;justify-content:center}.brand .bt{display:none}.nav-item{justify-content:center;padding:12px}.nav-item span,.nav-badge,.nav-tag,.nav-group,.side-foot .who{display:none}.side-foot{justify-content:center;padding:14px 0}.ml-grid{grid-template-columns:1fr}}
+  @media(max-width:680px){.kpis{grid-template-columns:1fr}.search{display:none}.content{padding:18px 14px 36px}.topbar{padding:12px 14px}.tb-right .icon-btn.hide-m{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg>
+      </div>
+      <div class="bt">
+        <h1>Academia Newton</h1>
+        <span>Ecosistema Educativo Inteligente</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-group">General</div>
+      <div class="nav-item active" data-view="dashboard">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Dashboard General</span>
+      </div>
+      <div class="nav-item" data-view="alerts">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <span>Alertas IA</span><span class="nav-badge" id="navAlertBadge">8</span>
+      </div>
+      <div class="nav-item" data-view="students">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Estudiantes</span>
+      </div>
+
+      <div class="nav-group">Análisis</div>
+      <div class="nav-item" data-view="report">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 17v-4M12 17v-6M15 17v-2"/></svg>
+        <span>Reportes</span>
+      </div>
+      <div class="nav-item" data-view="admin">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+        <span>Panel IA</span>
+      </div>
+
+    </nav>
+
+    <div class="side-foot">
+      <div class="avatar">LM</div>
+      <div class="who">
+        <b>Prof. Laura Mendoza</b>
+        <span>Oratoria VII · Mentor</span>
+      </div>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:#7c8db5;cursor:pointer" title="Cerrar sesión"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="tb-left">
+        <div class="crumb" id="crumb"><b>Academia Newton</b> / Oratoria VII / Dashboard</div>
+        <h2 id="tbTitle"><span class="live-dot"></span> Dashboard · Oratoria VII</h2>
+      </div>
+      <div class="tb-right">
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--soft)"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="globalSearch" type="text" placeholder="Buscar estudiante…">
+        </div>
+        <div class="icon-btn hide-m" title="Sábado, 1 de agosto de 2026">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </div>
+        <div class="icon-btn hide-m" title="Notificaciones">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span class="bell-dot"></span>
+        </div>
+        <div class="avatar top">LM</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <section class="view active" id="view-dashboard">
+        <div class="aula-bar">
+          <span class="ab-label">Aula actual:</span>
+          <div class="filter-chips" id="dashAulaChips">
+            <button class="chip-filter active" data-aula="general">General</button>
+            <button class="chip-filter" data-aula="aula1">Aula 101</button>
+            <button class="chip-filter" data-aula="aula2">Aula 102</button>
+            <button class="chip-filter" data-aula="aula3">Aula 103</button>
+            <button class="chip-filter" data-aula="aula4">Aula 104</button>
+          </div>
+          <span class="badge blue" id="dashAulaTag" style="margin-left:auto">Oratoria VII · 4 aulas · 44 estudiantes</span>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi" style="--kpi-c:#2563eb">
+            <div class="kpi-icon" style="background:#eff4ff;color:var(--primary)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+            </div>
+            <div class="kpi-label" id="kpiAsisLabel">Asistencia promedio</div>
+            <div class="kpi-value" id="kpiAsisValue">91.3%</div>
+            <span class="delta up" id="kpiAsisDelta">+1.4% vs. semestre</span>
+            <div class="kpi-sub" id="kpiAsisSub">4 aulas · 44 estudiantes</div>
+          </div>
+          <div class="kpi" style="--kpi-c:var(--red)">
+            <div class="kpi-icon" style="background:var(--red-bg);color:var(--red)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            </div>
+            <div class="kpi-label">Estudiantes en riesgo</div>
+            <div class="kpi-value" id="kpiRiesgoValue">30</div>
+            <div class="mini-bar" id="riskBar"></div>
+            <div class="mini-legend" id="riskLegend"></div>
+          </div>
+          <div class="kpi" style="--kpi-c:var(--green)">
+            <div class="kpi-icon" style="background:var(--green-bg);color:var(--green)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+            </div>
+            <div class="kpi-label">Cumplimiento de tareas</div>
+            <div class="kpi-value" id="kpiTareasValue">70%</div>
+            <span class="delta up" id="kpiTareasDelta">+4.3% vs. semestre</span>
+            <div class="kpi-sub" id="kpiTareasSub">186 de 264 tareas entregadas</div>
+          </div>
+          <div class="kpi" style="--kpi-c:var(--indigo)">
+            <div class="kpi-icon" style="background:#eef2ff;color:var(--indigo)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </div>
+            <div class="kpi-label">Retención proyectada</div>
+            <div class="kpi-value" id="kpiRetValue">87.3%</div>
+            <span class="delta up">+2.4 pts. desde dic.</span>
+            <div class="kpi-sub" id="kpiRetSub">vs. meta 92% · ROI +$48.9K / año</div>
+          </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns:repeat(12,1fr)">
+          <div class="card g8">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Tendencia de Asistencia</div>
+                <div class="card-sub">Últimos 30 días · picos de inasistencia resaltados</div>
+              </div>
+              <span class="badge soft">Periodo: 03 jul – 01 ago</span>
+            </div>
+            <div class="chart-box"><canvas id="chartAttendance"></canvas></div>
+          </div>
+
+          <div class="card g4">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Distribución de Riesgo</div>
+                <div class="card-sub">Semáforo según inasistencias y notas</div>
+              </div>
+            </div>
+            <div class="chart-box sm">
+              <canvas id="chartRisk"></canvas>
+              <div class="chart-center"><b id="riskCenterTotal">44</b><span>estudiantes</span></div>
+            </div>
+          </div>
+
+          <div class="card g5">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Cumplimiento por Tarea</div>
+                <div class="card-sub">Entregadas vs. pendientes por cada tarea de Oratoria VII</div>
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="chartTasks"></canvas></div>
+          </div>
+
+          <div class="card g7">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Mapa de Calor de Horarios</div>
+                <div class="card-sub">Ingresos registrados por QR / reconocimiento facial</div>
+              </div>
+              <span class="badge blue">Live · QR</span>
+            </div>
+            <div class="hm-wrap">
+              <div class="hm-grid" id="heatmap"></div>
+              <div class="hm-legend">
+                <span>Menos ingresos</span>
+                <span class="hm-swatch" style="background:rgba(37,99,235,.12)"></span>
+                <span class="hm-swatch" style="background:rgba(37,99,235,.35)"></span>
+                <span class="hm-swatch" style="background:rgba(37,99,235,.6)"></span>
+                <span class="hm-swatch" style="background:rgba(37,99,235,.9)"></span>
+                <span>Más ingresos</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card g5">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Retención Proyectada</div>
+                <div class="card-sub">Impacto estimado en el ROI institucional</div>
+              </div>
+              <span class="badge gold">Meta: 92%</span>
+            </div>
+            <div class="gauge-wrap">
+              <div id="gauge"></div>
+              <div class="gauge-meta">● Meta: <b>92%</b> · Inversión $16K/año</div>
+              <div class="gauge-extra">
+                <div class="gauge-stat"><b id="gaugeVal">87.3%</b><span>Retención actual</span></div>
+                <div class="gauge-stat"><b id="gaugeRoi">+$48.9K</b><span>Valor retenido/año</span></div>
+                <div class="gauge-stat"><b id="gaugeX">3.1x</b><span>ROI estimado</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card g7">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Alertas Tempranas IA</div>
+                <div class="card-sub">Prioridad automática · requieren validación humana</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" data-goto="alerts">Ver todas (<span id="miniAlertsCount">8</span>)</button>
+            </div>
+            <div id="miniAlerts"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-alerts">
+        <div class="section-title">Alertas Tempranas IA · Oratoria VII</div>
+        <div class="section-sub">Modelo de intervención Human-in-the-loop: la IA detecta y prioriza, el docente valida antes de intervenir.</div>
+
+        <div class="protocol">
+          <div class="pc">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <b>Protocolo de Validación Humana</b><br>
+            Cada alerta de <b>Alto Riesgo</b> es generada por el modelo predictivo. El docente mentor debe presionar <b>“Validar Alerta”</b> para confirmar el caso y activar el plan de intervención personalizado. Este feedback se reincorpora al modelo (aprendizaje continuo).
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-chips" id="alertChips">
+            <button class="chip-filter active" data-aula="all">Todas las aulas</button>
+            <button class="chip-filter" data-aula="aula1">Aula 101</button>
+            <button class="chip-filter" data-aula="aula2">Aula 102</button>
+            <button class="chip-filter" data-aula="aula3">Aula 103</button>
+            <button class="chip-filter" data-aula="aula4">Aula 104</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head" style="padding-bottom:14px">
+            <div>
+              <div class="card-title">Cola de alertas pendientes</div>
+              <div class="card-sub" id="alertSubTitle">8 alertas de alto riesgo detectadas por el motor de IA</div>
+            </div>
+            <span class="badge blue">Actualizado hace 12 min</span>
+          </div>
+          <div style="padding:14px 20px 4px">
+            <div class="progress"><div class="progress-bar" id="alertProgress" style="width:0%"></div></div>
+            <div class="progress-note"><span id="alertProgressText">0 de 8 alertas validadas</span><span>El modelo aprende de cada validación</span></div>
+          </div>
+          <div id="alertList"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-students">
+        <div class="section-title">Estudiantes · Registro de Marcación</div>
+        <div class="section-sub">Datos capturados por QR / reconocimiento facial · alimentados por la Capa Oro (arquitectura Medallón).</div>
+
+        <div class="toolbar">
+          <div class="filter-chips" id="stuAulaChips">
+            <button class="chip-filter active" data-aula="all">Todas las aulas</button>
+            <button class="chip-filter" data-aula="aula1">Aula 101</button>
+            <button class="chip-filter" data-aula="aula2">Aula 102</button>
+            <button class="chip-filter" data-aula="aula3">Aula 103</button>
+            <button class="chip-filter" data-aula="aula4">Aula 104</button>
+          </div>
+          <div class="filter-chips" id="stuRiskChips">
+            <button class="chip-filter active" data-risk="Todos">Todos</button>
+            <button class="chip-filter" data-risk="verde">Verde</button>
+            <button class="chip-filter" data-risk="amarillo">Amarillo</button>
+            <button class="chip-filter" data-risk="rojo">Rojo</button>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn btn-primary btn-sm" id="btnExport">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            Exportar CSV
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-head" style="padding-bottom:12px">
+            <div>
+              <div class="card-title">Tabla de captura digital</div>
+              <div class="card-sub">Mostrando <b id="studentCount">44 de 44</b> registros · último sincronizado 01 ago 2026, 09:12</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Estudiante</th>
+                  <th>Nombre Completo</th>
+                  <th>Aula</th>
+                  <th>Fecha y Hora (QR)</th>
+                  <th>Rendimiento (%)</th>
+                  <th>Entrega de Tareas</th>
+                  <th>Nivel de Riesgo</th>
+                </tr>
+              </thead>
+              <tbody id="studentTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-report">
+        <div class="section-title">Reportes · Últimos 6 meses · Oratoria VII</div>
+        <div class="section-sub">Trayectoria mensual de las 4 aulas · marzo – agosto 2026.</div>
+
+        <div class="aula-bar">
+          <span class="ab-label">Aula:</span>
+          <div class="filter-chips" id="reportAulaChips">
+            <button class="chip-filter active" data-aula="all">Todas las aulas</button>
+            <button class="chip-filter" data-aula="aula1">Aula 101</button>
+            <button class="chip-filter" data-aula="aula2">Aula 102</button>
+            <button class="chip-filter" data-aula="aula3">Aula 103</button>
+            <button class="chip-filter" data-aula="aula4">Aula 104</button>
+          </div>
+          <span class="ab-label">Mes:</span>
+          <div class="filter-chips" id="reportMesChips">
+            <button class="chip-filter active" data-mes="all">Últimos 6 meses</button>
+            <button class="chip-filter" data-mes="0">Mar 26</button>
+            <button class="chip-filter" data-mes="1">Abr 26</button>
+            <button class="chip-filter" data-mes="2">May 26</button>
+            <button class="chip-filter" data-mes="3">Jun 26</button>
+            <button class="chip-filter" data-mes="4">Jul 26</button>
+            <button class="chip-filter" data-mes="5">Ago 26</button>
+          </div>
+          <button class="btn btn-primary btn-sm" id="btnReportExport" style="margin-left:auto">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            Exportar reporte CSV
+          </button>
+        </div>
+
+        <div class="kpis" id="reportKpis"></div>
+
+        <div class="grid" style="grid-template-columns:repeat(12,1fr)">
+          <div class="card g12">
+            <div class="card-head">
+              <div>
+                <div class="card-title" id="reportDetailTitle">Detalle por estudiante</div>
+                <div class="card-sub" id="reportDetailSub">Matrícula y tipo de alumno por aula</div>
+              </div>
+            </div>
+            <div class="table-wrap" style="padding-top:12px">
+              <table style="min-width:940px" id="reportDetailTable">
+                <thead id="reportDetailHead"></thead>
+                <tbody id="reportDetailBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card g7">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Tendencia de los últimos 6 meses</div>
+                <div class="card-sub">Asistencia, cumplimiento de tareas y retención por clase mensual</div>
+              </div>
+              <span class="badge soft">Mar – Ago 2026</span>
+            </div>
+            <div class="chart-box"><canvas id="chartTrend"></canvas></div>
+          </div>
+
+          <div class="card g5">
+            <div class="card-head">
+              <div>
+                <div class="card-title" id="reportChartTitle">Tareas entregadas por clase</div>
+                <div class="card-sub" id="reportChartSub">Entregadas vs. pendientes por mes</div>
+              </div>
+            </div>
+            <div class="chart-box"><canvas id="chartReport"></canvas></div>
+          </div>
+
+          <div class="card g12">
+            <div class="card-head">
+              <div>
+                <div class="card-title" id="reportTableTitle">Resumen comparativo · últimos 6 meses</div>
+                <div class="card-sub" id="reportTableSub">Indicadores agregados por mes (4 aulas)</div>
+              </div>
+            </div>
+            <div class="table-wrap" style="padding-top:12px">
+              <table style="min-width:820px" id="reportTable">
+                <thead id="reportHead"></thead>
+                <tbody id="reportBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-admin">
+        <div class="section-title">Panel de Control de la IA</div>
+        <div class="section-sub">Salud del modelo de ML · gobernanza y certificación de datos (Medallón).</div>
+
+        <div class="ml-grid">
+          <div class="ml-card">
+            <div class="ic" style="background:#eff4ff;color:var(--primary)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <div class="ml-label">Último Re-entrenamiento</div>
+            <div class="ml-stat"><b id="lastRetrain">Hace 3 días</b><span id="lastRetrainSub" class="sub">29 jul 2026 · 03:00 UTC</span></div>
+            <div class="ml-model" id="lastRetrainModel">newton-risk v2.4.1</div>
+            <div style="margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <button class="btn btn-primary btn-sm" id="btnRetrain">Re-entrenar ahora</button>
+              <span class="status-chip ok">Pipeline Auto-ML activo</span>
+            </div>
+          </div>
+
+          <div class="ml-card">
+            <div class="ic" style="background:#fffbeb;color:var(--amber)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+            </div>
+            <div class="ml-label">Detección de Data Drift</div>
+            <div class="ml-stat"><b>0.07</b><span class="sub">PSI global · umbral 0.10</span></div>
+            <span class="status-chip ok" style="margin-top:10px">Estable</span>
+            <div id="driftBars"></div>
+            <div style="margin-top:14px;display:flex;align-items:center;gap:6px">
+              <span style="width:7px;height:7px;border-radius:50%;background:#22c55e;flex:none"></span>
+              <span style="font-size:11.5px;font-weight:600;color:var(--soft)">Aprendizaje continuo activo</span>
+            </div>
+          </div>
+
+          <div class="ml-card">
+            <div class="ic" style="background:#fef9ec;color:#b45309">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div class="ml-label">Certificación de Datos</div>
+            <div class="ml-stat"><b style="font-size:18px">Capa Oro <span class="status-chip ok" style="font-size:10.5px">Certificada</span></b></div>
+            <div class="medallion">
+              <div class="m-step"><div class="t">Bronce</div><b>Captura cruda</b></div>
+              <div class="m-arrow">→</div>
+              <div class="m-step"><div class="t">Plata</div><b>Limpieza &amp; QC</b></div>
+              <div class="m-arrow">→</div>
+              <div class="m-step gold"><div class="t">Oro</div><b>✓ Datos listos</b></div>
+            </div>
+            <div style="margin-top:12px;font-size:11.5px;color:var(--muted);font-weight:600">Cobertura 100% · Fuente: captura QR / Rostro · Sin datos faltantes</div>
+          </div>
+        </div>
+
+        <div class="grid" style="grid-template-columns:repeat(12,1fr)">
+          <div class="card g5">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Métricas del Modelo</div>
+                <div class="card-sub">Modelo predictivo de riesgo de deserción</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:18px 20px 20px">
+              <div class="gauge-stat"><b>91.2%</b><span>Precisión</span></div>
+              <div class="gauge-stat"><b>88.4%</b><span>Recall</span></div>
+              <div class="gauge-stat"><b>0.90</b><span>F1-Score</span></div>
+              <div class="gauge-stat"><b>0.94</b><span>AUC-ROC</span></div>
+            </div>
+            <div style="padding:0 20px 18px;font-size:11.5px;color:var(--muted)">El feedback humano (validaciones) se retroalimenta como nueva señal de entrenamiento.</div>
+          </div>
+
+          <div class="card g7">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Registro de Entrenamientos</div>
+                <div class="card-sub">Historial del pipeline continuo de ML</div>
+              </div>
+              <span class="badge gold">Medallón · Capa Oro</span>
+            </div>
+            <div class="table-wrap" style="padding-top:12px">
+              <table style="min-width:640px">
+                <thead>
+                  <tr><th>Versión</th><th>Fecha</th><th>AUC</th><th>Data Drift</th><th>Estado</th></tr>
+                </thead>
+                <tbody id="retrainLog">
+                  <tr><td class="id-cell">v2.4.1</td><td class="name-cell">29 jul 2026</td><td>0.94</td><td>Estable</td><td><span class="status-chip ok">Activo</span></td></tr>
+                  <tr><td class="id-cell">v2.3.8</td><td class="name-cell">21 jul 2026</td><td>0.93</td><td>Estable</td><td><span class="status-chip ok">Archivado</span></td></tr>
+                  <tr><td class="id-cell">v2.3.1</td><td class="name-cell">09 jul 2026</td><td>0.91</td><td>Leve</td><td><span class="status-chip warn">Archivado</span></td></tr>
+                  <tr><td class="id-cell">v2.2.0</td><td class="name-cell">22 jun 2026</td><td>0.89</td><td>Alto</td><td><span class="status-chip bad">Retirado</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var COLOR = { blue:'#2563eb', indigo:'#4f46e5', green:'#10b981', amber:'#f59e0b', red:'#ef4444' };
+
+  var TASKS = ['Discurso de presentación','Debate guiado','Pitch personal','Lectura expresiva','Improvisación','Discurso final'];
+
+  function mkStudents(aula, arr){
+    return arr.map(function(s){
+      return { id:'STU-'+aula.replace('aula','')+'-'+String(s[0]).padStart(2,'0'), nombre:s[1], aula:aula, fecha:s[2], hora:s[3], perf:s[4], tareas:s[5], riesgo:s[6] };
+    });
+  }
+
+  var AULAS = {
+    aula1: { nombre:'Aula 101', mes:'Marzo 2026', corto:'Mar 26', fechaTxt:'01 ago 2026', activa:true, scale:0.95, off:0, dips:{9:72,20:68}, asisHoy:90.2, delta:'+1.1%', ret:88,
+      tasks:[9,8,7,8,6,7],
+      students: mkStudents('aula1', [
+        [1,'Ana Sofía Ramírez','2026-03-30','07:14',88,'Sí','verde'],
+        [2,'Mateo Andrés Torres','2026-03-30','07:08',92,'Sí','verde'],
+        [3,'Valentina García','2026-03-30','07:21',71,'No','amarillo'],
+        [4,'Sebastián López','2026-03-30','08:02',84,'Sí','verde'],
+        [5,'Camila Fernández','2026-03-30','07:16',58,'No','rojo'],
+        [6,'Diego Alejandro Pérez','2026-03-30','07:55',66,'No','amarillo'],
+        [7,'Isabella Martínez','2026-03-30','07:11',95,'Sí','verde'],
+        [8,'Emma Ríos','2026-03-30','08:14',90,'Sí','verde'],
+        [9,'Nicolás Herrera','2026-03-30','07:47',73,'No','amarillo'],
+        [10,'Mariana Salazar','2026-03-30','07:05',93,'Sí','verde'],
+        [11,'Tomás Fuentes','2026-03-30','09:01',51,'No','rojo']
+      ]) },
+    aula2: { nombre:'Aula 102', mes:'Abril 2026', corto:'Abr 26', fechaTxt:'01 ago 2026', activa:true, scale:0.8, off:-1, dips:{12:69,24:63}, asisHoy:91.5, delta:'+2.0%', ret:85,
+      tasks:[8,8,7,8,7,6],
+      students: mkStudents('aula2', [
+        [1,'Valeria Ortiz','2026-04-29','07:38',85,'Sí','verde'],
+        [2,'Julián Castillo','2026-04-29','07:23',68,'No','amarillo'],
+        [3,'Renata Vega','2026-04-29','07:52',97,'Sí','verde'],
+        [4,'Emilio Navarro','2026-04-29','08:31',44,'No','rojo'],
+        [5,'Sofía Beltrán','2026-04-29','07:19',89,'Sí','verde'],
+        [6,'Gabriel Paredes','2026-04-29','07:43',76,'Sí','amarillo'],
+        [7,'Antonia Cruz','2026-04-29','07:07',91,'Sí','verde'],
+        [8,'Lucas Dávila','2026-04-29','08:48',55,'No','rojo'],
+        [9,'Miranda Guzmán','2026-04-29','07:29',83,'Sí','verde'],
+        [10,'Felipe Acosta','2026-04-29','07:58',79,'Sí','verde']
+      ]) },
+    aula3: { nombre:'Aula 103', mes:'Mayo 2026', corto:'May 26', fechaTxt:'01 ago 2026', activa:true, scale:1.1, off:1, dips:{7:74,18:69,27:71}, asisHoy:94.0, delta:'+2.6%', ret:90,
+      tasks:[10,10,8,9,8,9],
+      students: mkStudents('aula3', [
+        [1,'Bruno Quispe','2026-05-29','07:41',90,'Sí','verde'],
+        [2,'Valeria Navarro','2026-05-29','08:05',65,'No','amarillo'],
+        [3,'Ian Castillo','2026-05-29','07:47',86,'Sí','verde'],
+        [4,'Lucía Pérez','2026-05-29','07:35',70,'No','amarillo'],
+        [5,'Thiago Silva','2026-05-29','08:41',49,'No','rojo'],
+        [6,'Fernanda Ríos','2026-05-29','07:09',88,'Sí','verde'],
+        [7,'Mateo Herrera','2026-05-29','07:50',73,'No','amarillo'],
+        [8,'Isabella Cruz','2026-05-29','07:26',92,'Sí','verde'],
+        [9,'Nicolás Fuentes','2026-05-29','08:23',52,'No','rojo'],
+        [10,'Camila Duarte','2026-05-29','07:57',67,'No','amarillo'],
+        [11,'Samuel Torres','2026-05-29','07:44',94,'Sí','verde'],
+        [12,'Valentina Rojas','2026-05-29','07:31',87,'Sí','verde']
+      ]) },
+    aula4: { nombre:'Aula 104', mes:'Junio 2026', corto:'Jun 26', fechaTxt:'01 ago 2026', activa:true, scale:0.88, off:-2, dips:{11:66,22:58}, asisHoy:89.3, delta:'-0.4%', ret:86,
+      tasks:[8,7,7,8,6,7],
+      students: mkStudents('aula4', [
+        [1,'Pedro Guzmán','2026-06-29','07:18',86,'Sí','verde'],
+        [2,'Ana Belén Torres','2026-06-29','07:40',69,'No','amarillo'],
+        [3,'Luna Ramírez','2026-06-29','07:06',92,'Sí','verde'],
+        [4,'Samuel Vidal','2026-06-29','08:11',85,'Sí','verde'],
+        [5,'Renata Castro','2026-06-29','08:36',47,'No','rojo'],
+        [6,'Mateo Núñez','2026-06-29','07:54',72,'No','amarillo'],
+        [7,'Carla Fuentes','2026-06-29','07:12',90,'Sí','verde'],
+        [8,'Diego Palacios','2026-06-29','08:53',56,'No','rojo'],
+        [9,'Emma Soto','2026-06-29','07:28',88,'Sí','verde'],
+        [10,'Nicolás Ríos','2026-06-29','07:59',70,'No','amarillo']
+      ]) },
+  };
+
+  var GEN_KEYS = ['aula1','aula2','aula3','aula4'];
+  var MESES = ['Mar 26','Abr 26','May 26','Jun 26','Jul 26','Ago 26'];
+  var REP = {
+    aula1: { n:11, series:[ [88.5,84,62,2],[89.7,86,66,2],[90.1,87,68,2],[89.9,87,67,3],[90.4,88,70,2],[90.2,88,68,2] ] },
+    aula2: { n:10, series:[ [89.1,82,68,2],[90.4,83,70,2],[90.9,84,72,2],[91.2,84,72,3],[91.8,85,74,2],[91.5,85,73,2] ] },
+    aula3: { n:12, series:[ [91.8,86,70,2],[92.6,87,71,2],[93.2,88,73,2],[93.6,89,74,2],[94.2,90,76,1],[94.0,90,75,2] ] },
+    aula4: { n:10, series:[ [87.4,83,66,2],[88.2,84,68,2],[88.7,85,69,2],[89.0,85,70,3],[89.5,86,71,2],[89.3,86,72,2] ] }
+  };
+  var riskLabel = { verde:'Verde', amarillo:'Amarillo', rojo:'Rojo' };
+
+  function allStudents(){ var r=[]; GEN_KEYS.forEach(function(k){ r=r.concat(AULAS[k].students); }); return r; }
+
+  function makeReasons(s){
+    var r=['Rendimiento académico: '+s.perf+'%'];
+    if(s.tareas==='No') r.push('Tareas sin entregar');
+    r.push('Inasistencias críticas');
+    return r;
+  }
+
+  var alertsData = [];
+  var CONF = [94,91,96,93,88,90,92,89,95,87,90];
+  var reds = allStudents().filter(function(s){ return s.riesgo==='rojo'; });
+  reds.forEach(function(s,idx){
+    alertsData.push({ id:'A-24'+(idx+1), nombre:s.nombre, sid:s.id, aula:s.aula, time:AULAS[s.aula].fechaTxt, conf:CONF[idx]||90, reasons:makeReasons(s) });
+  });
+
+  var validated = new Set();
+  var discarded = new Set();
+  var currentAula = 'general';
+  var alertAula = 'all';
+  var stuAula = 'all';
+  var stuRisk = 'Todos';
+  var stuQ = '';
+  var reportAula = 'all';
+  var reportMes = 'all';
+
+  function perfColor(p){ return p>=80 ? COLOR.green : (p>=65 ? COLOR.amber : COLOR.red); }
+  function riskBadge(r){ return '<span class="risk '+r+'">'+riskLabel[r]+'</span>'; }
+  function riskCounts(list){ var c={rojo:0,amarillo:0,verde:0}; list.forEach(function(s){ c[s.riesgo]++; }); return c; }
+  function cumple(a){ var e=0; a.tasks.forEach(function(v){ e+=v; }); var tot=a.tasks.length*a.students.length; return {entregadas:e, total:tot, pct:Math.round(e/tot*100)}; }
+  function distribute(total, slots, cap){
+    var arr=[], rem=total;
+    for(var i=0;i<slots;i++){
+      var v = i===slots-1 ? rem : Math.round(rem/(slots-i));
+      v = Math.max(0, Math.min(cap, v));
+      rem -= v;
+      arr.push(v);
+    }
+    return arr;
+  }
+  function matriculaOf(s){
+    if(s.riesgo==='rojo') return 'Desistió';
+    if(s.riesgo==='amarillo') return (parseInt(s.id.slice(-2),10)%2===0) ? 'Se matricula' : 'Desistió';
+    return 'Se matricula';
+  }
+  function tipoOf(s){
+    return (parseInt(s.id.slice(-2),10)%4===0) ? 'Nuevo' : 'Antiguo';
+  }
+  function ingresoOf(s){
+    return tipoOf(s)==='Nuevo' ? (parseInt(s.id.slice(-2),10)%3) : 0;
+  }
+  function tipoDisplay(s){
+    if(reportMes==='all') return tipoOf(s);
+    return (tipoOf(s)==='Nuevo' && ingresoOf(s)===parseInt(reportMes,10)) ? 'Nuevo' : 'Antiguo';
+  }
+  function desisteEn(s){
+    return matriculaOf(s)==='Desistió' ? (2 + parseInt(s.id.slice(-2),10)%3) : null;
+  }
+  function inClass(s, mi){
+    var d=desisteEn(s);
+    return d===null ? (ingresoOf(s)<=mi) : (ingresoOf(s)<=mi && mi<=d);
+  }
+  function matriculaDisplay(s, mi){
+    if(mi===null) return matriculaOf(s);
+    var d=desisteEn(s);
+    return d===null ? 'Se matricula' : (mi===d ? 'Desistió' : 'Se matricula');
+  }
+  function detailStudents(){
+    var keys = reportAula==='all' ? GEN_KEYS : [reportAula];
+    var list=[];
+    keys.forEach(function(k){ list=list.concat(AULAS[k].students); });
+    if(reportMes!=='all'){
+      var mi=parseInt(reportMes,10);
+      list=list.filter(function(s){ return inClass(s,mi); });
+    }
+    return list;
+  }
+  function classN(k, mi){ var c=0; AULAS[k].students.forEach(function(s){ if(inClass(s,mi)) c++; }); return c; }
+  function classRed(k, mi){ var c=0; AULAS[k].students.forEach(function(s){ if(inClass(s,mi) && s.riesgo==='rojo') c++; }); return c; }
+  function renderDetailTable(){
+    var students=detailStudents();
+    var mi = reportMes==='all' ? null : parseInt(reportMes,10);
+    var mes = mi===null ? 'últimos 6 meses' : MESES[mi];
+    document.getElementById('reportDetailTitle').textContent='Detalle por estudiante';
+    document.getElementById('reportDetailSub').textContent = (reportAula==='all' ? 'Todas las aulas · ' : AULAS[reportAula].nombre+' · ') + mes + ' · '+students.length+' estudiantes';
+    var head=['ID Estudiante','Nombre Completo','Aula','Fecha y Hora (QR)','Rendimiento (%)','Entrega de Tareas','Nivel de Riesgo','Tipo','Matrícula'];
+    var body=students.map(function(s){
+      var m=matriculaDisplay(s,mi), t=tipoDisplay(s);
+      return '<tr><td class="id-cell">'+s.id+'</td><td class="name-cell">'+s.nombre+'</td><td>'+AULAS[s.aula].nombre+'</td><td>'+s.fecha+' · <b>'+s.hora+'</b></td><td>'+s.perf+'%</td><td>'+(s.tareas==='Sí'?'<span class="risk verde">Sí</span>':'<span class="risk rojo">No</span>')+'</td><td>'+riskBadge(s.riesgo)+'</td><td>'+(t==='Nuevo'?'<span class="badge blue">Nuevo</span>':'<span class="badge soft">Antiguo</span>')+'</td><td>'+(m==='Desistió'?'<span class="risk rojo">Desistió</span>':'<span class="risk verde">Se matricula</span>')+'</td></tr>';
+    }).join('');
+    document.getElementById('reportDetailHead').innerHTML='<tr>'+head.map(function(h){ return '<th>'+h+'</th>'; }).join('')+'</tr>';
+    document.getElementById('reportDetailBody').innerHTML=body;
+  }
+
+  function genAttendance(key){
+    var base=[93,94,92,95,91,90,91,92,93,92,90,91,93,90,91,89,92,94,90,91,89,91,92,91,93,89,90,92,91,90];
+    var cfg=AULAS[key];
+    var pct=[], abs=[];
+    for(var i=0;i<30;i++){
+      var v=base[i]+(cfg.off||0)+((i%3===0)?-1:(i%5===0)?1:0);
+      if(cfg.dips[i]!=null) v=cfg.dips[i];
+      v=Math.max(40,Math.min(100,Math.round(v)));
+      pct.push(v);
+      abs.push(Math.max(1,Math.round((100-v)/3.2)));
+    }
+    return {pct:pct,abs:abs};
+  }
+
+  function generalSeries(){
+    var pct=[], abs=[];
+    for(var d=0;d<30;d++){
+      var s=0, a=0;
+      GEN_KEYS.forEach(function(k){ s+=genAttendance(k).pct[d]; a+=genAttendance(k).abs[d]; });
+      pct.push(Math.round(s/GEN_KEYS.length)); abs.push(a);
+    }
+    return {pct:pct,abs:abs};
+  }
+
+  function ctxAula(){
+    if(currentAula==='general'){
+      return {
+        nombre:'General', students:allStudents(), asisHoy:91.3, delta:'+1.4%', ret:87.3,
+        tasks:TASKS.map(function(t,i){ var e=0; GEN_KEYS.forEach(function(k){ e+=AULAS[k].tasks[i]; }); return e; }),
+        scale:1, heatKey:'general', activa:false
+      };
+    }
+    var a=AULAS[currentAula];
+    return { nombre:a.nombre, students:a.students, asisHoy:a.asisHoy, delta:a.delta, ret:a.ret, tasks:a.tasks, scale:a.scale, heatKey:currentAula, activa:a.activa, mes:a.mes };
+  }
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg, ok){
+    toastEl.innerHTML = (ok===false ? '' : '<span class="tk">✓</span>') + msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+  }
+
+  var viewNames = {
+    dashboard:['Dashboard · Oratoria VII','Oratoria VII / Dashboard'],
+    alerts:['Alertas Tempranas IA','Oratoria VII / Alertas IA'],
+    students:['Registro de Estudiantes','Oratoria VII / Estudiantes'],
+    report:['Reportes · Últimos 6 meses','Oratoria VII / Reportes'],
+    admin:['Panel de Control de la IA','Oratoria VII / Panel IA']
+  };
+
+  function showView(name){
+    document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
+    document.getElementById('view-'+name).classList.add('active');
+    document.querySelectorAll('.nav-item[data-view]').forEach(function(n){
+      n.classList.toggle('active', n.getAttribute('data-view')===name);
+    });
+    document.getElementById('tbTitle').innerHTML = '<span class="live-dot"></span> ' + viewNames[name][0];
+    document.getElementById('crumb').innerHTML = '<b>Academia Newton</b> / ' + viewNames[name][1];
+    window.scrollTo(0,0);
+    if(name==='dashboard') renderDashboard();
+    if(name==='report') renderReport();
+    if(name==='alerts') renderAlerts();
+    charts.forEach(function(c){ try{ c.resize(); }catch(e){} });
+  }
+
+  function updateAulaChips(){
+    document.querySelectorAll('#dashAulaChips .chip-filter').forEach(function(c){
+      c.classList.toggle('active', c.getAttribute('data-aula')===currentAula);
+    });
+    var tag=document.getElementById('dashAulaTag');
+    if(currentAula==='general'){ tag.textContent='Oratoria VII · 4 aulas · '+allStudents().length+' estudiantes'; }
+    else { var a=AULAS[currentAula]; tag.textContent=a.nombre+' · '+a.students.length+' estudiantes'; }
+  }
+
+  function selectAula(key){
+    currentAula=key;
+    updateAulaChips();
+    showView('dashboard');
+  }
+
+  document.querySelectorAll('.nav-item[data-view]').forEach(function(item){
+    item.addEventListener('click', function(){ showView(item.getAttribute('data-view')); });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function(b){
+    b.addEventListener('click', function(){ showView(b.getAttribute('data-goto')); });
+  });
+  document.getElementById('dashAulaChips').addEventListener('click', function(e){
+    var c=e.target.closest('.chip-filter'); if(!c) return; selectAula(c.getAttribute('data-aula'));
+  });
+
+  var charts = [];
+
+  function chartAtt(ctx){
+    var ser = currentAula==='general' ? generalSeries() : genAttendance(currentAula);
+    var start = new Date(2026,6,3), labels=[];
+    for(var i=0;i<30;i++){ var d=new Date(start); d.setDate(start.getDate()+i); labels.push(d.toLocaleDateString('es-ES',{day:'2-digit',month:'short'})); }
+    return new Chart(ctx, {
+      data:{ labels:labels, datasets:[
+        { type:'bar', label:'Ausencias', data:ser.abs, yAxisID:'y1', backgroundColor:'rgba(239,68,68,.12)', borderColor:'rgba(239,68,68,.25)', borderWidth:1, borderRadius:4 },
+        { type:'line', label:'Asistencia (%)', data:ser.pct, yAxisID:'y', borderColor:COLOR.blue, backgroundColor:'rgba(37,99,235,.08)', fill:true, tension:.35, pointRadius:3, pointBackgroundColor:COLOR.blue, pointBorderColor:'#fff', pointBorderWidth:1.5 }
+      ]},
+      options:{ responsive:true, maintainAspectRatio:false,
+        interaction:{ mode:'index', intersect:false },
+        plugins:{ legend:{ position:'top', align:'end', labels:{ usePointStyle:true, boxHeight:7, font:{ size:11, weight:600 }, color:'#64748b' } },
+          tooltip:{ backgroundColor:'#0f172a', titleFont:{ size:12 }, bodyFont:{ size:12 }, padding:10, callbacks:{ label:function(c){ return c.dataset.label==='Asistencia (%)' ? c.dataset.label+': '+c.parsed.y+'%' : 'Ausencias: '+c.parsed.y; } } } },
+        scales:{
+          x:{ grid:{ display:false }, ticks:{ font:{ size:10 }, color:'#94a3b8', maxRotation:0, autoSkip:true, maxTicksLimit:15 } },
+          y:{ min:40, max:100, ticks:{ font:{ size:10 }, color:'#94a3b8', callback:function(v){ return v+'%'; } }, grid:{ color:'#eef2f7' } },
+          y1:{ position:'right', beginAtZero:true, grid:{ drawOnChartArea:false }, ticks:{ font:{ size:10 }, color:'#94a3b8' } }
+        } }
+    });
+  }
+
+  function chartRisk(ctx, counts, total){
+    return new Chart(ctx, {
+      type:'doughnut',
+      data:{ labels:['Rojo · Alto riesgo','Amarillo · Riesgo medio','Verde · Bajo riesgo'],
+        datasets:[{ data:[counts.rojo,counts.amarillo,counts.verde], backgroundColor:[COLOR.red, COLOR.amber, COLOR.green], borderWidth:3, borderColor:'#fff', hoverOffset:6 }] },
+      options:{ responsive:true, maintainAspectRatio:false, cutout:'68%',
+        plugins:{ legend:{ position:'bottom', labels:{ usePointStyle:true, boxHeight:7, font:{ size:11, weight:600 }, color:'#475569', padding:14 } },
+          tooltip:{ backgroundColor:'#0f172a', bodyFont:{ size:12 }, callbacks:{ label:function(c){ return ' '+c.label+': '+c.parsed+' estudiantes ('+Math.round(c.parsed/total*100)+'%)'; } } } } }
+    });
+  }
+
+  function chartTasks(ctx, data, total){
+    return new Chart(ctx, {
+      type:'bar',
+      data:{ labels:TASKS, datasets:[
+        { label:'Entregadas', data:data, backgroundColor:'rgba(37,99,235,.85)', borderRadius:5 },
+        { label:'Pendientes', data:data.map(function(v){ return total-v; }), backgroundColor:'rgba(245,158,11,.75)', borderRadius:5 }
+      ]},
+      options:{ responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{ position:'top', align:'end', labels:{ usePointStyle:true, boxHeight:7, font:{ size:11, weight:600 }, color:'#64748b' } },
+          tooltip:{ backgroundColor:'#0f172a', bodyFont:{ size:12 }, callbacks:{ label:function(c){ return ' '+c.dataset.label+': '+c.parsed.y+' tareas'; } } } },
+        scales:{
+          x:{ grid:{ display:false }, ticks:{ font:{ size:10.5, weight:600 }, color:'#64748b' } },
+          y:{ beginAtZero:true, max:total, ticks:{ font:{ size:10 }, color:'#94a3b8' }, grid:{ color:'#eef2f7' } }
+        } }
+    });
+  }
+
+  function renderDashboard(){
+    var ctx = ctxAula();
+    var st = ctx.students;
+    var counts = riskCounts(st);
+    var cpl = { entregadas:0, total:0 };
+    ctx.tasks.forEach(function(v){ cpl.entregadas+=v; });
+    cpl.total = TASKS.length * st.length;
+    cpl.pct = Math.round(cpl.entregadas/cpl.total*100);
+
+    document.getElementById('kpiAsisLabel').textContent = currentAula==='general' ? 'Asistencia promedio' : (ctx.activa ? 'Asistencia de hoy' : 'Asistencia del curso');
+    document.getElementById('kpiAsisValue').textContent = ctx.asisHoy+'%';
+    document.getElementById('kpiAsisDelta').textContent = ctx.delta + (currentAula==='general' ? ' vs. semestre' : ' vs. ciclo');
+    document.getElementById('kpiAsisSub').textContent = currentAula==='general'
+      ? '4 aulas · '+st.length+' estudiantes'
+      : (ctx.activa ? Math.round(st.length*ctx.asisHoy/100)+' marcaciones QR de '+st.length+' esperadas' : st.length+' estudiantes · clase finalizada');
+
+    document.getElementById('kpiRiesgoValue').textContent = counts.rojo+counts.amarillo;
+    var total=st.length;
+    document.getElementById('riskBar').innerHTML =
+      '<i style="width:'+(counts.rojo/total*100).toFixed(1)+'%;background:var(--red)"></i>'+
+      '<i style="width:'+(counts.amarillo/total*100).toFixed(1)+'%;background:var(--amber)"></i>'+
+      '<i style="width:'+(counts.verde/total*100).toFixed(1)+'%;background:var(--green)"></i>';
+    document.getElementById('riskLegend').innerHTML =
+      '<span><i style="background:var(--red)"></i>'+counts.rojo+' Rojo</span>'+
+      '<span><i style="background:var(--amber)"></i>'+counts.amarillo+' Amarillo</span>'+
+      '<span><i style="background:var(--green)"></i>'+counts.verde+' Verde</span>';
+
+    document.getElementById('kpiTareasValue').textContent = cpl.pct+'%';
+    document.getElementById('kpiTareasSub').textContent = cpl.entregadas+' de '+cpl.total+' tareas entregadas';
+
+    var rr = retRoi(ctx.ret, ctx.students.length);
+    document.getElementById('kpiRetValue').textContent = ctx.ret+'%';
+    document.getElementById('kpiRetSub').textContent = 'vs. meta 92% · ROI '+rr.roi.toFixed(1)+'x · +$'+(rr.val/1000).toFixed(1)+'K/año';
+
+    ['att','risk','tasks'].forEach(function(k){ if(charts[k]){ charts[k].destroy(); delete charts[k]; } });
+
+    charts.att = chartAtt(document.getElementById('chartAttendance'));
+    charts.risk = chartRisk(document.getElementById('chartRisk'), counts, total);
+    charts.tasks = chartTasks(document.getElementById('chartTasks'), ctx.tasks, st.length);
+
+    document.getElementById('riskCenterTotal').textContent = total;
+
+    buildHeatmap(ctx.heatKey);
+    buildGauge(ctx.ret, ctx.students.length);
+    renderMiniAlerts();
+    charts.forEach(function(c){ try{ c.resize(); }catch(e){} });
+  }
+
+  var HM_BASE = [
+    ['07-08',14,12,15,13,11],
+    ['08-09',9,8,7,9,8],
+    ['09-10',4,3,5,4,3],
+    ['10-11',3,2,3,2,3],
+    ['11-12',2,2,1,2,3],
+    ['12-13',1,1,2,1,1],
+    ['13-14',3,2,3,2,2],
+    ['14-15',4,5,4,6,5],
+    ['15-16',6,7,5,8,6],
+    ['16-17',8,7,9,8,7]
+  ];
+  var hmDays = ['Lun','Mar','Mié','Jue','Vie'];
+
+  function buildHeatmap(key){
+    var scale = key==='general' ? 1.0 : (AULAS[key].scale||1);
+    var max=0;
+    HM_BASE.forEach(function(r){ r.slice(1).forEach(function(v){ var c=Math.max(1,Math.round(v*scale)); if(c>max)max=c; }); });
+    var html='<div class="hm-time"></div>'+hmDays.map(function(d){ return '<div class="hm-head">'+d+'</div>'; }).join('');
+    HM_BASE.forEach(function(r){
+      html+='<div class="hm-time">'+r[0]+'</div>';
+      for(var c=1;c<=5;c++){
+        var v=Math.max(1,Math.round(r[c]*scale)); var a=0.10+0.85*(v/max);
+        html+='<div class="hm-cell" title="'+hmDays[c-1]+' '+r[0]+' · '+v+' ingresos" style="background:rgba(37,99,235,'+a.toFixed(2)+');color:'+(a>0.55?'#fff':'#1e3a8a')+'">'+v+'</div>';
+      }
+    });
+    document.getElementById('heatmap').innerHTML=html;
+  }
+
+  var TU=110, SYS_COST=16000;
+  function retRoi(ret, n){
+    var total = allStudents().length;
+    var val = Math.round(n*ret/100*TU*12);
+    return { val:val, roi:val/(SYS_COST*n/total) };
+  }
+  function buildGauge(val, n){
+    var target=92, cx=110, cy=100, r=80;
+    function pt(deg,rad){ rad=rad||r; var a=deg*Math.PI/180; return [cx+rad*Math.cos(a), cy-rad*Math.sin(a)]; }
+    function arc(d0,d1){ var p0=pt(d0), p1=pt(d1); return 'M '+p0[0].toFixed(1)+' '+p0[1].toFixed(1)+' A '+r+' '+r+' 0 0 0 '+p1[0].toFixed(1)+' '+p1[1].toFixed(1); }
+    var vAng=180-(val/100)*180, tAng=180-(target/100)*180;
+    var tic=pt(tAng, r-14);
+    var ok = val>=target;
+    var r_=retRoi(val, n);
+    var svg='<svg viewBox="0 0 220 116" width="100%" height="auto" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Retención proyectada '+val+'%">'+
+      '<defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="0.65" stop-color="#3b82f6"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs>'+
+      '<path d="'+arc(180,0)+'" stroke="#eef1f7" stroke-width="17" fill="none" stroke-linecap="round"/>'+
+      '<path d="'+arc(180,vAng)+'" stroke="url(#gg)" stroke-width="17" fill="none" stroke-linecap="round"/>'+
+      '<circle cx="'+tic[0].toFixed(1)+'" cy="'+tic[1].toFixed(1)+'" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="2"/>'+
+      '<text x="110" y="64" text-anchor="middle" font-size="27" font-weight="800" fill="'+(ok?'#16a34a':'#d97706')+'">'+val+'%</text>'+
+      '<text x="110" y="88" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748b">Retención proyectada</text>'+
+    '</svg>';
+    document.getElementById('gauge').innerHTML=svg;
+    document.getElementById('gaugeVal').textContent=val+'%';
+    document.getElementById('gaugeRoi').textContent='+$'+(r_.val/1000).toFixed(1)+'K';
+    document.getElementById('gaugeX').textContent=r_.roi.toFixed(1)+'x';
+  }
+
+  function renderAlerts(){
+    var list = alertsData.filter(function(a){ return alertAula==='all' || a.aula===alertAula; });
+    document.getElementById('alertSubTitle').textContent = list.length+' alertas de alto riesgo detectadas por el motor de IA';
+    var el=document.getElementById('alertList');
+    el.innerHTML=list.map(function(a){
+      var icon='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+      var check='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+      var reasons='<div class="alert-reasons">'+a.reasons.map(function(r){ return '<span class="reason-chip">'+r+'</span>'; }).join('')+'</div>';
+      var aulaName = AULAS[a.aula];
+      var aulaChip='<span class="badge aula">'+aulaName.nombre+'</span>';
+      if(validated.has(a.id)){
+        return '<div class="alert-item" style="background:#f6fef9">'+
+          '<div class="alert-icon" style="background:var(--green-bg);color:var(--green)">'+check+'</div>'+
+          '<div class="alert-body"><div class="row1"><span class="alert-name">'+a.nombre+'</span><span class="alert-sid">'+a.sid+'</span>'+aulaChip+'<span class="alert-time">Validada · '+a.time+'</span></div><div class="conf">Confianza IA: <b>'+a.conf+'%</b></div></div>'+
+          '<div class="alert-actions"><span class="validated-chip">'+check+' Validada · Prof. L. Mendoza</span></div></div>';
+      }
+      if(discarded.has(a.id)){
+        return '<div class="alert-item" style="opacity:.55">'+
+          '<div class="alert-icon" style="background:#f1f5f9;color:var(--muted)">'+icon+'</div>'+
+          '<div class="alert-body"><div class="row1"><span class="alert-name">'+a.nombre+'</span><span class="alert-sid">'+a.sid+'</span>'+aulaChip+'</div></div>'+
+          '<div class="alert-actions"><span class="discarded-chip">Descartada</span></div></div>';
+      }
+      return '<div class="alert-item">'+
+        '<div class="alert-icon">'+icon+'</div>'+
+        '<div class="alert-body">'+
+          '<div class="row1"><span class="alert-name">'+a.nombre+'</span><span class="alert-sid">'+a.sid+'</span>'+aulaChip+'<span class="alert-time">'+a.time+'</span></div>'+
+          reasons+
+          '<div class="conf">Confianza del modelo: <b>'+a.conf+'%</b> · Riesgo: <span class="risk rojo">Alto</span></div>'+
+        '</div>'+
+        '<div class="alert-actions">'+
+          '<button class="btn btn-primary btn-sm" data-act="validar" data-id="'+a.id+'">Validar Alerta</button>'+
+          '<button class="btn btn-ghost btn-sm" data-act="descartar" data-id="'+a.id+'">Descartar</button>'+
+        '</div></div>';
+    }).join('');
+    updateAlertProgress();
+  }
+
+  function updateAlertProgress(){
+    var total=alertsData.length, done=validated.size;
+    var vis=alertsData.filter(function(a){ return alertAula==='all' || a.aula===alertAula; });
+    var visDone=vis.filter(function(a){ return validated.has(a.id); }).length;
+    document.getElementById('alertProgress').style.width=(vis.length?visDone/vis.length*100:0)+'%';
+    document.getElementById('alertProgressText').textContent=visDone+' de '+vis.length+' alertas validadas';
+    document.getElementById('navAlertBadge').textContent=total-done;
+    document.getElementById('miniAlertsCount').textContent=total-done;
+  }
+
+  function renderMiniAlerts(){
+    var pending = alertsData.filter(function(a){
+      if(validated.has(a.id) || discarded.has(a.id)) return false;
+      return currentAula==='general' || a.aula===currentAula;
+    });
+    var box=document.getElementById('miniAlerts');
+    if(pending.length===0){
+      box.innerHTML='<div style="padding:26px 20px;text-align:center;color:var(--green);font-weight:700">Sin alertas pendientes ✓</div>';
+      return;
+    }
+    box.innerHTML=pending.slice(0,3).map(function(a){
+      return '<div class="alert-item" style="padding:13px 20px">'+
+        '<div class="alert-icon" style="width:38px;height:38px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>'+
+        '<div class="alert-body"><div class="row1"><span class="alert-name">'+a.nombre+'</span><span class="alert-sid">'+a.sid+'</span></div>'+
+        '<div class="conf">Confianza IA: <b>'+a.conf+'%</b> · <span class="risk rojo" style="font-size:10.5px">Alto</span></div></div>'+
+        '<div class="alert-actions"><button class="btn btn-primary btn-sm" data-act="validar" data-id="'+a.id+'">Validar</button></div>'+
+      '</div>';
+    }).join('');
+    if(pending.length>3){
+      box.insertAdjacentHTML('beforeend','<div style="padding:12px 20px;border-top:1px solid var(--border);text-align:center"><button class="btn btn-ghost btn-sm" data-goto="alerts">Ver '+(pending.length-3)+' alertas más…</button></div>');
+    }
+  }
+
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('[data-act]');
+    if(!b) return;
+    var id=b.getAttribute('data-id');
+    if(b.getAttribute('data-act')==='validar' && !validated.has(id)){
+      validated.add(id);
+      renderAlerts(); renderMiniAlerts();
+      toast('Alerta '+id+' validada · lista para intervención');
+    } else if(b.getAttribute('data-act')==='descartar' && !discarded.has(id)){
+      discarded.add(id);
+      renderAlerts(); renderMiniAlerts();
+      toast('Alerta '+id+' descartada', false);
+    }
+  });
+
+  document.getElementById('alertChips').addEventListener('click', function(e){
+    var c=e.target.closest('.chip-filter'); if(!c) return;
+    alertAula=c.getAttribute('data-aula');
+    document.querySelectorAll('#alertChips .chip-filter').forEach(function(x){ x.classList.toggle('active', x===c); });
+    renderAlerts();
+  });
+
+  function renderTable(){
+    var list=allStudents().filter(function(s){
+      return (stuAula==='all'||s.aula===stuAula) && (stuRisk==='Todos'||s.riesgo===stuRisk) &&
+        (s.nombre.toLowerCase().indexOf(stuQ)>-1 || s.id.toLowerCase().indexOf(stuQ)>-1);
+    });
+    document.getElementById('studentTable').innerHTML=list.map(function(s){
+      return '<tr>'+
+        '<td class="id-cell">'+s.id+'</td>'+
+        '<td class="name-cell">'+s.nombre+'</td>'+
+        '<td><span class="badge aula">'+AULAS[s.aula].nombre+'</span></td>'+
+        '<td>'+s.fecha+' · <b>'+s.hora+'</b> <span class="badge blue" style="margin-left:6px">QR</span></td>'+
+        '<td><div class="perf-wrap"><span style="font-weight:700">'+s.perf+'%</span><div class="perf-bar"><i style="width:'+s.perf+'%;background:'+perfColor(s.perf)+'"></i></div></div></td>'+
+        '<td>'+(s.tareas==='Sí'?'<span class="risk verde">Sí</span>':'<span class="risk rojo">No</span>')+'</td>'+
+        '<td>'+riskBadge(s.riesgo)+'</td>'+
+      '</tr>';
+    }).join('');
+    document.getElementById('studentCount').textContent=list.length+' de '+allStudents().length;
+  }
+
+  document.getElementById('stuAulaChips').addEventListener('click', function(e){
+    var c=e.target.closest('.chip-filter'); if(!c) return;
+    stuAula=c.getAttribute('data-aula');
+    document.querySelectorAll('#stuAulaChips .chip-filter').forEach(function(x){ x.classList.toggle('active', x===c); });
+    renderTable();
+  });
+  document.getElementById('stuRiskChips').addEventListener('click', function(e){
+    var c=e.target.closest('.chip-filter'); if(!c) return;
+    stuRisk=c.getAttribute('data-risk');
+    document.querySelectorAll('#stuRiskChips .chip-filter').forEach(function(x){ x.classList.toggle('active', x===c); });
+    renderTable();
+  });
+
+  document.getElementById('globalSearch').addEventListener('input', function(e){
+    stuQ=e.target.value.trim().toLowerCase();
+    renderTable();
+  });
+
+  function exportCSV(rows){
+    var csv=rows.map(function(r){ return r.map(function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }).join(','); }).join('\n');
+    var blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='academia-newton_reporte.csv'; a.click();
+  }
+
+  document.getElementById('btnExport').addEventListener('click', function(){
+    var rows=[['ID Estudiante','Nombre Completo','Aula','Mes','Fecha QR','Hora QR','Rendimiento (%)','Entrega de Tareas','Nivel de Riesgo']];
+    allStudents().forEach(function(s){ rows.push([s.id,s.nombre,AULAS[s.aula].nombre,AULAS[s.aula].mes,s.fecha,s.hora,s.perf,s.tareas,riskLabel[s.riesgo]]); });
+    exportCSV(rows);
+    toast('CSV exportado con '+allStudents().length+' registros');
+  });
+
+  function buildTrendChart(){
+    if(charts.trend){ charts.trend.destroy(); delete charts.trend; }
+    var keys = reportAula==='all' ? GEN_KEYS : [reportAula];
+    function avg(i, idx){ var s=0; keys.forEach(function(k){ s+=REP[k].series[idx][i]; }); return Math.round(s/keys.length*10)/10; }
+    var labels=MESES.slice();
+    var asis=MESES.map(function(m,i){ return avg(0,i); });
+    var cpl=MESES.map(function(m,i){ return Math.round(avg(2,i)); });
+    var ret=MESES.map(function(m,i){ return avg(1,i); });
+    charts.trend = new Chart(document.getElementById('chartTrend'), {
+      type:'line',
+      data:{ labels:labels, datasets:[
+        { label:'Asistencia (%)', data:asis, borderColor:COLOR.blue, backgroundColor:'rgba(37,99,235,.08)', fill:true, tension:.35, pointRadius:4, pointBackgroundColor:COLOR.blue, pointBorderColor:'#fff', pointBorderWidth:1.5 },
+        { label:'Cumplimiento (%)', data:cpl, borderColor:COLOR.green, backgroundColor:'rgba(16,185,129,.08)', fill:true, tension:.35, pointRadius:4, pointBackgroundColor:COLOR.green, pointBorderColor:'#fff', pointBorderWidth:1.5 },
+        { label:'Retención (%)', data:ret, borderColor:COLOR.indigo, backgroundColor:'transparent', borderDash:[5,4], tension:.35, pointRadius:3, pointBackgroundColor:COLOR.indigo, pointBorderColor:'#fff', pointBorderWidth:1.5 }
+      ]},
+      options:{ responsive:true, maintainAspectRatio:false,
+        interaction:{ mode:'index', intersect:false },
+        plugins:{ legend:{ position:'top', align:'end', labels:{ usePointStyle:true, boxHeight:7, font:{ size:11, weight:600 }, color:'#64748b' } },
+          tooltip:{ backgroundColor:'#0f172a', bodyFont:{ size:12 }, callbacks:{ label:function(c){ return ' '+c.dataset.label+': '+c.parsed.y+'%'; } } } },
+        scales:{
+          x:{ grid:{ display:false }, ticks:{ font:{ size:11, weight:600 }, color:'#64748b' } },
+          y:{ min:40, max:100, ticks:{ font:{ size:10 }, color:'#94a3b8', callback:function(v){ return v+'%'; } }, grid:{ color:'#eef2f7' } }
+        } }
+    });
+  }
+
+  function renderReport(){
+    var keys = reportAula==='all' ? GEN_KEYS : [reportAula];
+    var mesIdxs = reportMes==='all' ? [0,1,2,3,4,5] : [parseInt(reportMes,10)];
+    var n=0, asisSum=0, rojoSum=0, ent=0, tot=0, retSum=0;
+    mesIdxs.forEach(function(mi){
+      keys.forEach(function(k){
+        var a=REP[k];
+        n+=classN(k,mi); asisSum+=a.series[mi][0]; rojoSum+=classRed(k,mi); retSum+=a.series[mi][1];
+        var total=classN(k,mi)*6; ent+=Math.round(a.series[mi][2]/100*total); tot+=total;
+      });
+    });
+    var cplPct = Math.round(ent/tot*100);
+    var asisAvg = Math.round(asisSum/mesIdxs.length/keys.length*10)/10;
+    var retAvg = Math.round(retSum/mesIdxs.length/keys.length*10)/10;
+
+    document.getElementById('reportKpis').innerHTML =
+      '<div class="kpi" style="--kpi-c:var(--green)"><div class="kpi-label">Estudiantes</div><div class="kpi-value">'+n+'</div><div class="kpi-sub">Matrícula acumulada del periodo</div></div>'+
+      '<div class="kpi" style="--kpi-c:var(--amber)"><div class="kpi-label">Asistencia promedio</div><div class="kpi-value">'+asisAvg+'%</div><div class="kpi-sub">Periodo completo</div></div>'+
+      '<div class="kpi" style="--kpi-c:var(--red)"><div class="kpi-label">Tareas entregadas</div><div class="kpi-value">'+ent+' / '+tot+'</div><div class="kpi-sub">Cumplimiento '+cplPct+'% · Retención '+retAvg+'%</div></div>';
+
+    var ctx=document.getElementById('chartReport');
+    if(charts.report){ charts.report.destroy(); delete charts.report; }
+    var labels, e, p, title, sub, tTitle, tSub;
+    if(reportMes==='all' && reportAula==='all'){
+      labels=MESES.slice();
+      e=labels.map(function(m,mi){ var s=0; GEN_KEYS.forEach(function(k){ s+=Math.round(REP[k].series[mi][2]/100*classN(k,mi)*6); }); return s; });
+      p=labels.map(function(m,mi){ var s=0; GEN_KEYS.forEach(function(k){ s+=classN(k,mi)*6-Math.round(REP[k].series[mi][2]/100*classN(k,mi)*6); }); return s; });
+      title='Tareas entregadas por mes';
+      sub='Entregadas vs. pendientes · 4 aulas';
+      tTitle='Resumen comparativo · últimos 6 meses';
+      tSub='Indicadores agregados por mes (4 aulas)';
+    } else if(reportMes==='all'){
+      var ka=reportAula;
+      labels=MESES.slice();
+      e=labels.map(function(m,mi){ return Math.round(REP[ka].series[mi][2]/100*classN(ka,mi)*6); });
+      p=labels.map(function(m,mi){ return classN(ka,mi)*6-e[mi]; });
+      title='Tareas entregadas · '+AULAS[ka].nombre;
+      sub='Entregadas vs. pendientes por mes';
+      tTitle='Resumen por mes · '+AULAS[ka].nombre;
+      tSub='Indicadores mensuales de la clase';
+    } else if(reportAula==='all'){
+      var mi=parseInt(reportMes,10);
+      labels=GEN_KEYS.map(function(x){ return AULAS[x].nombre; });
+      e=GEN_KEYS.map(function(x){ return Math.round(REP[x].series[mi][2]/100*classN(x,mi)*6); });
+      p=GEN_KEYS.map(function(x){ return classN(x,mi)*6-e[GEN_KEYS.indexOf(x)]; });
+      title='Tareas entregadas · '+MESES[mi];
+      sub='Entregadas vs. pendientes por aula';
+      tTitle='Resumen por aula · '+MESES[mi];
+      tSub='Indicadores de cada aula en el mes';
+    } else {
+      var ka2=reportAula, mi2=parseInt(reportMes,10);
+      var nn2=classN(ka2,mi2);
+      var totalT=nn2*6;
+      var entT=Math.round(REP[ka2].series[mi2][2]/100*totalT);
+      labels=TASKS;
+      e=distribute(entT, TASKS.length, nn2);
+      p=e.map(function(v){ return nn2-v; });
+      title='Cumplimiento por tarea · '+MESES[mi2];
+      sub=AULAS[ka2].nombre+' · '+MESES[mi2];
+      tTitle='Resumen · '+AULAS[ka2].nombre+' ('+MESES[mi2]+')';
+      tSub='Indicadores de la clase en el mes';
+    }
+    document.getElementById('reportChartTitle').textContent=title;
+    document.getElementById('reportChartSub').textContent=sub;
+    document.getElementById('reportTableTitle').textContent=tTitle;
+    document.getElementById('reportTableSub').textContent=tSub;
+    charts.report=new Chart(ctx,{ type:'bar',
+      data:{ labels:labels, datasets:[
+        { label:'Entregadas', data:e, backgroundColor:'rgba(37,99,235,.85)', borderRadius:5 },
+        { label:'Pendientes', data:p, backgroundColor:'rgba(245,158,11,.75)', borderRadius:5 }
+      ]},
+      options:{ responsive:true, maintainAspectRatio:false,
+        plugins:{ legend:{ position:'top', align:'end', labels:{ usePointStyle:true, boxHeight:7, font:{ size:11, weight:600 }, color:'#64748b' } },
+          tooltip:{ backgroundColor:'#0f172a', bodyFont:{ size:12 }, callbacks:{ label:function(c){ return ' '+c.dataset.label+': '+c.parsed.y; } } } },
+        scales:{ x:{ grid:{ display:false }, ticks:{ font:{ size:10.5, weight:600 }, color:'#64748b' } },
+          y:{ beginAtZero:true, max:Math.max.apply(null,e.concat(p))+2, ticks:{ font:{ size:10 }, color:'#94a3b8' }, grid:{ color:'#eef2f7' } } } } });
+
+    var head, body;
+    if(reportMes==='all' && reportAula==='all'){
+      head=['Mes','Aulas','Estudiantes','Asistencia','Entregadas','Cumplimiento','Riesgo rojo','Retención','Estado'];
+      body=MESES.map(function(m,mi){
+        var nn=0, aa=0, rr=0, ee=0, tt=0, rr2=0;
+        GEN_KEYS.forEach(function(x){ nn+=classN(x,mi); aa+=REP[x].series[mi][0]; rr2+=classRed(x,mi); var total=classN(x,mi)*6; ee+=Math.round(REP[x].series[mi][2]/100*total); tt+=total; });
+        var est = mi===5 ? '<span class="status-chip ok">En curso</span>' : '<span class="status-chip soft">Finalizado</span>';
+        return '<tr><td class="id-cell">'+m+'</td><td class="name-cell">4 aulas</td><td>'+nn+'</td><td>'+Math.round(aa/GEN_KEYS.length*10)/10+'%</td><td>'+ee+'/'+tt+'</td><td>'+Math.round(ee/tt*100)+'%</td><td><span class="risk rojo">'+rr2+'</span></td><td>'+Math.round(GEN_KEYS.reduce(function(s,x){ return s+REP[x].series[mi][1]; },0)/GEN_KEYS.length*10)/10+'%</td><td>'+est+'</td></tr>';
+      }).join('');
+    } else if(reportMes==='all'){
+      var x=reportAula;
+      head=['Mes','Aula','Estudiantes','Asistencia','Entregadas','Cumplimiento','Riesgo rojo','Retención','Estado'];
+      body=MESES.map(function(m,mi){
+        var nn=classN(x,mi), total=nn*6, ee=Math.round(REP[x].series[mi][2]/100*total);
+        var est = mi===5 ? '<span class="status-chip ok">En curso</span>' : '<span class="status-chip soft">Finalizado</span>';
+        return '<tr><td class="id-cell">'+m+'</td><td class="name-cell">'+AULAS[x].nombre+'</td><td>'+nn+'</td><td>'+REP[x].series[mi][0]+'%</td><td>'+ee+'/'+total+'</td><td>'+Math.round(ee/total*100)+'%</td><td><span class="risk rojo">'+classRed(x,mi)+'</span></td><td>'+REP[x].series[mi][1]+'%</td><td>'+est+'</td></tr>';
+      }).join('');
+    } else if(reportAula==='all'){
+      var mi3=parseInt(reportMes,10);
+      head=['Aula','Mes','Estudiantes','Asistencia','Entregadas','Cumplimiento','Riesgo rojo','Retención','Estado'];
+      body=GEN_KEYS.map(function(x2){
+        var nn=classN(x2,mi3), total=nn*6, ee=Math.round(REP[x2].series[mi3][2]/100*total);
+        var est = mi3===5 ? '<span class="status-chip ok">En curso</span>' : '<span class="status-chip soft">Finalizado</span>';
+        return '<tr><td class="id-cell">'+AULAS[x2].nombre+'</td><td>'+MESES[mi3]+'</td><td>'+nn+'</td><td>'+REP[x2].series[mi3][0]+'%</td><td>'+ee+'/'+total+'</td><td>'+Math.round(ee/total*100)+'%</td><td><span class="risk rojo">'+classRed(x2,mi3)+'</span></td><td>'+REP[x2].series[mi3][1]+'%</td><td>'+est+'</td></tr>';
+      }).join('');
+    } else {
+      var x3=reportAula, mi4=parseInt(reportMes,10);
+      head=['Aula','Mes','Estudiantes','Asistencia','Entregadas','Cumplimiento','Riesgo rojo','Retención','Estado'];
+      var nn3=classN(x3,mi4), total3=nn3*6, ee3=Math.round(REP[x3].series[mi4][2]/100*total3);
+      var est3 = mi4===5 ? '<span class="status-chip ok">En curso</span>' : '<span class="status-chip soft">Finalizado</span>';
+      body='<tr><td class="id-cell">'+AULAS[x3].nombre+'</td><td>'+MESES[mi4]+'</td><td>'+nn3+'</td><td>'+REP[x3].series[mi4][0]+'%</td><td>'+ee3+'/'+total3+'</td><td>'+Math.round(ee3/total3*100)+'%</td><td><span class="risk rojo">'+classRed(x3,mi4)+'</span></td><td>'+REP[x3].series[mi4][1]+'%</td><td>'+est3+'</td></tr>';
+    }
+    document.getElementById('reportHead').innerHTML='<tr>'+head.map(function(h){ return '<th>'+h+'</th>'; }).join('')+'</tr>';
+    document.getElementById('reportBody').innerHTML=body;
+    renderDetailTable();
+    buildTrendChart();
+  }
+
+  document.getElementById('reportAulaChips').addEventListener('click', function(e){
+    var c=e.target.closest('.chip-filter'); if(!c) return;
+    reportAula=c.getAttribute('data-aula');
+    document.querySelectorAll('#reportAulaChips .chip-filter').forEach(function(x){ x.classList.toggle('active', x===c); });
+    renderReport();
+  });
+
+  document.getElementById('reportMesChips').addEventListener('click', function(e){
+    var c=e.target.closest('.chip-filter'); if(!c) return;
+    reportMes=c.getAttribute('data-mes');
+    document.querySelectorAll('#reportMesChips .chip-filter').forEach(function(x){ x.classList.toggle('active', x===c); });
+    renderReport();
+  });
+
+  document.getElementById('btnReportExport').addEventListener('click', function(){
+    if(reportMes==='all' && reportAula==='all'){
+      var rows=[['Mes','Aulas','Estudiantes','Asistencia (%)','Tareas entregadas','Total tareas','Cumplimiento (%)','Riesgo rojo','Retención (%)','Estado']];
+      MESES.forEach(function(m,mi){
+        var nn=0,aa=0,rr=0,ee=0,tt=0;
+        GEN_KEYS.forEach(function(x){ nn+=classN(x,mi); aa+=REP[x].series[mi][0]; rr+=classRed(x,mi); var total=classN(x,mi)*6; ee+=Math.round(REP[x].series[mi][2]/100*total); tt+=total; });
+        rows.push([m,'4 aulas',nn,Math.round(aa/GEN_KEYS.length*10)/10,ee,tt,Math.round(ee/tt*100),rr,Math.round(GEN_KEYS.reduce(function(s,x){ return s+REP[x].series[mi][1]; },0)/GEN_KEYS.length*10)/10,mi===5?'En curso':'Finalizado']);
+      });
+      exportCSV(rows);
+      toast('Reporte de los últimos 6 meses exportado');
+    } else if(reportMes==='all'){
+      var rows2=[['Mes','Aula','Estudiantes','Asistencia (%)','Tareas entregadas','Total tareas','Cumplimiento (%)','Riesgo rojo','Retención (%)','Estado']];
+      var x=reportAula;
+      MESES.forEach(function(m,mi){
+        var nn=classN(x,mi), total=nn*6, ee=Math.round(REP[x].series[mi][2]/100*total);
+        rows2.push([m,AULAS[x].nombre,nn,REP[x].series[mi][0],ee,total,Math.round(ee/total*100),classRed(x,mi),REP[x].series[mi][1],mi===5?'En curso':'Finalizado']);
+      });
+      exportCSV(rows2);
+      toast('Reporte de '+AULAS[x].nombre+' exportado');
+    } else if(reportAula==='all'){
+      var rows3=[['Aula','Mes','Estudiantes','Asistencia (%)','Tareas entregadas','Total tareas','Cumplimiento (%)','Riesgo rojo','Retención (%)','Estado']];
+      var mi3=parseInt(reportMes,10);
+      GEN_KEYS.forEach(function(x2){
+        var nn=classN(x2,mi3), total=nn*6, ee=Math.round(REP[x2].series[mi3][2]/100*total);
+        rows3.push([AULAS[x2].nombre,MESES[mi3],nn,REP[x2].series[mi3][0],ee,total,Math.round(ee/total*100),classRed(x2,mi3),REP[x2].series[mi3][1],mi3===5?'En curso':'Finalizado']);
+      });
+      exportCSV(rows3);
+      toast('Reporte de '+MESES[mi3]+' exportado');
+    } else {
+      var rows4=[['ID Estudiante','Nombre Completo','Aula','Fecha QR','Hora QR','Rendimiento (%)','Entrega de Tareas','Nivel de Riesgo','Tipo','Matrícula']];
+      var miX = reportMes==='all' ? null : parseInt(reportMes,10);
+      detailStudents().forEach(function(s){ rows4.push([s.id,s.nombre,AULAS[s.aula].nombre,s.fecha,s.hora,s.perf,s.tareas,riskLabel[s.riesgo],tipoDisplay(s),matriculaDisplay(s,miX)]); });
+      exportCSV(rows4);
+      toast('Detalle de '+AULAS[reportAula].nombre+' · '+MESES[parseInt(reportMes,10)]+' exportado');
+    }
+  });
+
+  function buildDrift(){
+    var feats=[{name:'Asistencia',v:0.05},{name:'Notas',v:0.09},{name:'Tareas',v:0.04},{name:'Horarios',v:0.03}];
+    var rows=feats.map(function(f){
+      var color=f.v<0.05?COLOR.green:(f.v<0.10?COLOR.amber:COLOR.red);
+      return '<div class="drift-row"><span class="lbl">'+f.name+'</span><div class="drift-bar"><i style="width:'+Math.min(f.v/0.1*100,100)+'%;background:'+color+'"></i></div><span class="val">'+f.v.toFixed(2)+'</span></div>';
+    }).join('');
+    var scale='<div class="drift-row" style="margin:4px 0 0"><span class="lbl" style="font-size:10px"></span><div style="flex:1;display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-weight:600"><span>0.00</span><span>0.05</span><span>0.10</span></div><span style="width:36px"></span></div>';
+    document.getElementById('driftBars').innerHTML=rows+scale;
+  }
+
+  var btnRetrain=document.getElementById('btnRetrain');
+  btnRetrain.addEventListener('click', function(){
+    btnRetrain.disabled=true;
+    btnRetrain.textContent='Entrenando modelo…';
+    setTimeout(function(){
+      btnRetrain.disabled=false;
+      btnRetrain.textContent='Re-entrenar ahora';
+      document.getElementById('lastRetrain').textContent='Hace 1 min';
+      document.getElementById('lastRetrainSub').textContent='01 ago 2026 · 09:12 UTC';
+      document.getElementById('lastRetrainModel').textContent='newton-risk v2.4.2';
+      var log=document.getElementById('retrainLog');
+      var first=log.firstElementChild;
+      first.getElementsByTagName('td')[4].innerHTML='<span class="status-chip ok">Archivado</span>';
+      var row=document.createElement('tr');
+      row.innerHTML='<td class="id-cell">v2.4.2</td><td class="name-cell">01 ago 2026</td><td>0.95</td><td>Estable</td><td><span class="status-chip ok">Activo</span></td>';
+      log.insertBefore(row, first);
+      toast('Modelo re-entrenado · v2.4.2 · AUC 0.95');
+    }, 1600);
+  });
+
+  updateAulaChips();
+  renderTable();
+  renderAlerts();
+  renderMiniAlerts();
+  renderDashboard();
+  renderReport();
+  buildDrift();
+})();
+</script>
+</body>
+</html>
